@@ -1,8 +1,8 @@
 # jsonW (json Wondrous): o que você precisa para usar
 
 jsonW é um modelo de dados com três formas que se convertem sem perda: **linha** (mensagem, evento, tempo real), **coluna**
-(arquivo `.jsw`: lote, treino, busca, leitura por `mmap` sem cópia) e **texto** (`jsonW-texto`, para gente escrever; todo JSON
-válido é jsonW-texto válido). O núcleo é em C, sem dependência, mantido pela Wortic; este pacote traz a ferramenta `wjsw`, a
+(arquivo `.jsw`: lote, treino, busca, lido direto do disco sem cópia) e **texto** (`jsonW-texto`, para gente escrever; todo JSON
+válido é jsonW-texto válido). Criado e mantido pela Wortic; este pacote traz a ferramenta `wjsw`, a
 biblioteca `libjsonw` e um SDK por linguagem. Termos de uso em `../LICENCA.md`. Site: jsonw.org.
 
 ## Tipos
@@ -68,9 +68,9 @@ Saída de `avaliar`/`escolher`: `nota`, `linha` e a linha em jsonW-texto, da mel
 autômato é montado ao abrir); casa palavra inteira, sem acento e sem caixa, e devolve o trecho original do texto.
 
 ## Arquivo `.jsw`: garantias
-- Só anexa: cada bloco se sustenta (marcador, crc32c, hash); arquivo cortado perde só o último bloco e `wjsw reparar` refaz
+- Só anexa: cada bloco se sustenta, com a própria prova de integridade; arquivo cortado perde só o último bloco e `wjsw reparar` refaz
   o fim; dá para ler em fluxo enquanto outro processo grava (`tail -f` que nunca vê bloco pela metade).
-- Acesso direto a (linha, campo) sem decodificar o resto; blocos independentes, que permitem leitura paralela (a ferramenta de hoje lê com um núcleo; a leitura em vários núcleos é o próximo passo); `mmap` compartilhado entre processos.
+- Acesso direto a (linha, campo) sem decodificar o resto; blocos independentes, que permitem leitura paralela; o arquivo lido é compartilhado entre processos.
 - Zonas (mínimo e máximo por bloco) fazem a busca pular blocos inteiros.
 - Compressão em três níveis (0 nenhuma, 1 rápida, 2 máxima) e custódia por SHA-256 (padrão) ou BLAKE3, com cadeia do
   arquivo inteiro: qualquer dado, zona ou dicionário trocado falha no `conferir`.
@@ -103,8 +103,8 @@ linhas `[{"linha", "nota"}]` para um pedido em JSON (`{"pesos": {"preco": -1, "n
 soma, vezes}]}`. Como instalar e provar: `sdk/README.md` e `sdk/prova.sh`.
 
 ## Apoio à IA
-Léxico (tabela de termos + autômato compilado, casamento de palavra inteira sem acento e sem caixa), grade de interpolação
-N-linear (bilinear, trilinear…) e vetor esparso (`mapa<i64,f32>` com produto, norma e cosseno) vêm no núcleo. As operações
+Léxico (tabela de termos que acha todos os termos num texto de uma vez, palavra inteira, sem acento e sem caixa), grade de
+interpolação N-linear (bilinear, trilinear…) e vetor esparso (`mapa<i64,f32>` com produto, norma e cosseno) vêm no formato. As operações
 AVALIAR (pesos, cosseno, esparso, grade), ESCOLHER (top-k determinístico: nota maior primeiro, empate pela linha menor) e
 RECONHECER (classificação de texto pelo léxico) estão na ferramenta e em todos os SDKs: são as peças de um roteador de
 especialistas e de qualquer ranking sobre um `.jsw`.

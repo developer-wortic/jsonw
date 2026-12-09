@@ -5,17 +5,17 @@ type: software
 authors:
   - name: Wortic
     website: "https://wortic.com.br"
-version: 2.0.0
-date-released: 2026-11-22
+version: 2.1.0
+date-released: 2026-11-25
 url: "https://jsonw.org"
 repository-code: "https://github.com/developer-wortic/jsonw"
 license-url: "https://github.com/developer-wortic/jsonw/blob/main/LICENCA.md"
 abstract: >-
-  jsonW (json Wondrous) is a data format and zero-dependency C library with three lossless forms of the same data:
+  jsonW (json Wondrous) is a data format and toolkit with three lossless forms of the same data:
   text (every valid JSON is valid jsonW-text), binary row and columnar file (.jsw). It has business types (money with
-  currency, exact decimals, units of measure, exact codes), typed embeddings and tensors, and 19 built-in features
-  including term and semantic search, top-k ranking, key index, column/row/cell permissions, tamper-evident custody and
-  partial remote reads over HTTP Range.
+  currency, exact decimals, units of measure, exact codes), typed embeddings and tensors, and 20 built-in features
+  including term and semantic search, top-k ranking, key index, column/row/cell permissions, per-block and per-column
+  tamper-evident custody, partial remote reads over HTTP Range and post-quantum transport.
 keywords:
   - data format
   - JSON alternative
@@ -33,5 +33,5 @@ preferred-citation:
   authors:
     - name: Wortic
   year: 2026
-  version: 1.3.13
+  version: 2.1.0
   url: "https://jsonw.org"

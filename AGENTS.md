@@ -6,7 +6,7 @@ consultar dados em jsonW. Leia inteiro antes de escrever código. (English summa
 ## O que é, em uma frase
 jsonW é um modelo de dados com três formas sem perda entre elas: **linha** (binária, tempo real), **coluna** (arquivo `.jsw`)
 e **texto** (jsonW-texto; todo JSON válido é jsonW-texto válido). Ferramenta `wjsw`, biblioteca `libjsonw` (ABI em
-`sdk/jsonw.h`) e SDKs em 15 linguagens. O núcleo em C é fechado; use só a ferramenta, a ABI e os SDKs.
+`sdk/jsonw.h`) e SDKs em 14 linguagens e WebAssembly. A implementação é fechada; use só a ferramenta, a interface e os SDKs.
 
 ## Onde está cada coisa
 - `bin/<plataforma>/`: `wjsw` (ferramenta), `wjsw-cgi` (servidores web), `wcon` (bancos de dados) e `wremoto` (leitura
@@ -35,7 +35,7 @@ e **texto** (jsonW-texto; todo JSON válido é jsonW-texto válido). Ferramenta 
    vírgula decimal só vale com o sufixo `d` colado (`12,50d`).
 5. **O arquivo só anexa.** Para editar, grave de novo a mesma chave; para excluir, grave a chave com `_apagado: true`;
    para enxugar, compacte. Nunca reescreva o `.jsw` por fora.
-6. **Confira depois de gravar:** `wjsw conferir arq.jsw` deve responder `ok: N linhas, B blocos, sha256 e crc32c conferidos`.
+6. **Confira depois de gravar:** `wjsw conferir arq.jsw` deve responder `ok: N linhas, B blocos, …` (saída 0).
 7. **Nunca leia o binário do `.jsw` à mão** nem tente decodificar o leiaute: use `wjsw` ou um SDK. O leiaute é interno e
    muda entre versões; a ABI e os SDKs são estáveis.
 
@@ -45,7 +45,7 @@ wjsw de-texto "id:i64,produto:texto,preco:dinheiro,peso:medida[g],sku:codigo" ve
 wjsw ver vendas.jsw                 # {id:1,produto:"Café especial",preco:12.50 BRL,peso:250 g,sku:"CAF-0250"}  (as 20 primeiras linhas; `ver arq 100 50` = 50 a partir da 100)
 wjsw ver vendas.jsw --json          # o mesmo em JSON estrito
 wjsw info vendas.jsw                # esquema, blocos, tamanho, hash, zonas
-wjsw conferir vendas.jsw            # ok: 2 linhas, 1 blocos, sha256 e crc32c conferidos
+wjsw conferir vendas.jsw            # ok: 2 linhas, 1 blocos, … (custódia do arquivo inteiro)
 wjsw para-texto vendas.jsw --json   # exporta tudo para JSON, sem perda (o arquivo vem antes da opção)
 wjsw filtrar vendas.jsw "peso > 500; preco < 10 BRL" [saida.jsw]   # medida compara pela grandeza (500 = 500 g; vale "0,5 kg"); dinheiro pede a moeda
 wjsw filtrar marcas.jsw "nome ~~pt Kokakola"         # grafia e som parecidos (pt, en, es, zh; ~~pt@0.4 ajusta o limiar de 0 a 1)
@@ -110,7 +110,7 @@ com `servidores-web/apache-jsonw.conf` ou `nginx-jsonw.conf`. Parâmetros: `?for
 - Na primeira execução, o `wjsw` avisa versão e plataforma uma vez (`JSONW_SEM_PING=1` desliga). Biblioteca e SDKs nunca
   acessam a rede.
 - Licença (LICENCA.md 2.0): software proprietário da Wortic, de uso gratuito dentro de produtos. Não ofereça o jsonW em si
-  como serviço, não reimplemente o formato interno, não faça engenharia reversa do núcleo e não use o jsonW, a documentação
+  como serviço, não reimplemente o formato, não faça engenharia reversa dos binários e não use o jsonW, a documentação
   ou as saídas para treinar IA que o reproduza. Produto que distribui o jsonW leva o aviso de autoria do item 8.
 
 ---

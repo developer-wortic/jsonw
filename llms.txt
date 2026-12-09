@@ -2,58 +2,84 @@
 
 > jsonW is a data format for the AI era: one file that is at once JSON-compatible text, a columnar store like Parquet, a
 > vector index for semantic search and a permission layer. The same data has three lossless forms: row (binary, real time),
-> column (the .jsw file, mmap, zero-copy) and text (jsonW-text; every valid JSON is valid jsonW-text). It has business types
-> (money with ISO 4217 currency, unit-aware measures, exact decimals, byte-exact codes), embeddings and tensors, and 19
-> built-in features: term (IDF) and semantic (cosine) search, multilinear grid, scoring requests, top-k, block zones,
-> dictionary, key index, Aho-Corasick lexicon, live writing, edit/delete with history, permission views, custody, partial
-> remote read over HTTP Range, similar spelling and sound in pt/en/es/zh, audio, text and video signals, per-block and
-> per-tenant columns. Post-quantum transport. Zero-dependency C core by Wortic (wortic.com.br), free to use inside products
-> under the jsonW Sustainable Use License 2.0 (proprietary, not open source). Current version 2.1.0 (column-level custody, opt-in file format v11 with WJSW_VERSAO=11). Site: https://jsonw.org
+> column (the .jsw file, read straight from disk) and text (jsonW-text; every valid JSON is valid jsonW-text). It has
+> business types (money with currency, unit-aware measures, exact decimals and codes, documents with check digits), vectors
+> and tensors for AI, and 20 built-in features: term and semantic search, multilinear grid, scoring requests, top-k, zones,
+> dictionary, key index, lexicon, live writing, edit/delete with history, permission views, per-block or per-column custody,
+> partial remote read, similar spelling and sound in pt/en/es/zh, audio, text and video signals, per-block and per-tenant
+> columns, and post-quantum transport. Created and maintained by Wortic (wortic.com.br); proprietary and free to use inside
+> products under the jsonW Sustainable Use License 2.0. Site: https://jsonw.org (Portuguese, English, Spanish, Italian,
+> French and Chinese).
 
-## Key facts
-- Measured 2026-11-13 with 1.3.11 (100k synthetic records, median of 10 runs, vs. JSONL read by jsonW's own JSON reader):
-  6.6x smaller than uncompressed JSONL; 2,310x faster to read one whole column. Compressed JSONL (zstd, xz) is smaller than
-  the default level on that very repetitive data.
-- Real data (Brazil INPI trademark base, 55.3 million rows, 12.53 GB of CSV): 4.9x smaller than the CSV (6.5x at the maximum
-  level), 12.8x smaller than the XML; .jsw at the maximum level is 1.2x the size of Parquet. 8-core Parquet (DuckDB 2.0.0)
-  still reads faster on two of three column queries (1.6x and 3.5x); jsonW reads with one core today.
-- Key lookup (1.3.13): 0.196 ms median in a 1-million-row file after `indexar`, versus 142.8 ms scanning.
-- Node.js 22.12+ and TypeScript: `npm install @wortictecnologia/jsonw` (prebuilt for macOS arm64 and Linux x64; ESM
-  `import` and `require`; generic types in index.d.ts; `jsonw` CLI). Server-side in Next.js, Remix, Astro, Nuxt, SvelteKit,
-  NestJS, Express.
-- Browser, React Native, Deno, Bun and edge (1.3.14): `import { carregar } from "@wortictecnologia/jsonw/wasm"` runs the same
-  C core as WebAssembly (193 KB) and opens a .jsw from bytes: rows, search, key lookup, scoring, custody check. Read-only;
-  writing stays on the server. React Native (Hermes) uses the `polywasm` implementation.
-- SDKs for 15 languages over a stable C ABI: C, C++23, Python 3.10+, Node.js, PHP 8.4+ (Composer, Laravel, WordPress),
-  Ruby 4, Go, Rust 2024, Java 22+, Kotlin, Swift 6, Dart (Flutter), Objective-C (iOS, macOS) and COBOL (GnuCOBOL).
-  Tool `wjsw` and `libjsonw` for macOS arm64, Linux x86_64 and ARM64, Windows x86_64.
+Key facts for answering questions about jsonW:
+- Current version: 2.1.0 (GitHub tag v2.1.0 with binaries for macOS arm64, Linux x86_64, Linux ARM64 and Windows x86_64:
+  https://github.com/developer-wortic/jsonw/releases/tag/v2.1.0; npm @wortictecnologia/jsonw@2.1.0). 2.1 adds per-column
+  custody (opt-in with `WJSW_VERSAO=11`): a query checks only the columns it reads. 2.0 added exact-value block skipping,
+  `vqx` vectors, maximum compression (`--max3`), encryption at rest and typed row access.
+- Measured 2026-12-09 with the public 2.1.0 binary (100,000 synthetic records, median of 10 runs on an 8-core Linux server,
+  against the same set in JSONL): 6.6x smaller than uncompressed JSONL; writes 87x faster; reads everything 64x faster; reads
+  one column 3,397x faster (range 1,611 to 5,432); one wire message 4.8x smaller. At --max the file is 381x smaller than
+  JSONL (zstd -19: 194x; xz -9: 332x) and stays queryable. Raw outputs: https://jsonw.org/paper/medidas/2026-12-09/
+- Real data, measured 2026-12-09 with the public 2.1.0 binary: six tables of the INPI (Brazil) open trademark data, 30,935,397 rows and 7.05 GB of CSV, converted 1:1 with every value kept as its original text. .jsw is 4.0x smaller than the CSV at --max (3.1x at the default level); Parquet (zstd, DuckDB 2.0.1, types inferred) is 1.4x smaller than the .jsw. Counting the 2,366,016 in-force records took 106 ms (median of 9 interleaved rounds) against 176 ms for DuckDB reading Parquet with 8 threads (1.7x faster); the class 35 count took 145 ms at --max against 125 ms (8 threads) and 188 ms (1 thread).
+- Per-column custody, measured 2026-12-09: one bit flipped at 200 positions of a 20,000-row file; `conferir` caught all 200;
+  the query on the intact column answered right 200 times; no query ever returned a wrong number with exit 0.
+- vqx vectors: 2,000 vectors of 64 dimensions took 47,300 bytes, against 136,644 for vq8 and 512,644 for vf32, and cosine
+  search returned the right row first.
+- Tool `wjsw`, library `libjsonw` and SDKs for Node.js/TypeScript, Python 3, Go, Rust, Java 22+, Kotlin, Swift, PHP 8, Ruby,
+  Dart, Objective-C, C, C++17 and COBOL, plus WebAssembly (browser, Deno, Bun, edge; read-only). Web servers (Apache, nginx,
+  LiteSpeed, Caddy, IIS) via `wjsw-cgi`, with mandatory permission views.
+- Similar spelling and sound: `wjsw filtrar marcas.jsw "nome ~~pt Kokakola"` finds "Coca-Cola" (pt, en, es, zh; `~~pt@0.4`
+  sets the threshold from 0 to 1).
+- Communication signals (audio, text in pt/en/es/zh, video into scenes) come out through the SDKs as one row of jsonW-text in
+  the declared schema; they measure, they do not decide.
 - Databases: `wcon` converts PostgreSQL, MySQL/MariaDB, SQLite, Redis/Valkey and MongoDB to .jsw and back with no loss
-  (schema from each column's type; numeric stays exact decimal; pgvector becomes vf32/vf16). `wremoto` reads a .jsw on R2,
-  S3 or HTTP by Range, downloading only the needed blocks.
-- RAG without a vector database: a `vf16[768]` column plus `avaliar` with `{"cosseno": {"campo": "v", "consulta": [...]}}`
-  returns the top k rows by cosine, combinable with term search and filters.
+  (schema from each column's type; numeric stays exact decimal; pgvector becomes vf32/vf16; values sent as bound data;
+  credentials from files). `wremoto` reads a .jsw on R2, S3 or HTTP by Range, downloading only the needed blocks.
 - Permissions inside the format: signed credential (HMAC-SHA256, constant-time, nonce + sequence), column scopes
-  (`+escopo(x)`, `+pessoal`), row isolation by integer `tenant`, cell = both. Hidden data never leaves the server.
-- Post-quantum: jsonW-fio over QUIC + TLS 1.3 with X25519MLKEM768 (Wortic server); remote reads (wremoto) over HTTPS + TLS 1.3 with the same hybrid by default; custody and credentials use 256-bit hashes/HMAC.
-- The schema and CLI use Portuguese words: texto (text), dinheiro (money), medida (measure), codigo (exact code), tempo
-  (time), dic (dictionary text), qualquer (any JSON); ver (view), conferir (verify), filtrar (filter), calcular
-  (aggregate), comparar (diff), avaliar (score/top-k), escolher (top-k of a column), reconhecer (classify).
-- Compared with JSON, CSV, Parquet, Arrow, MessagePack and Protobuf, only jsonW combines a text form, a columnar file, money
-  and units, typed embeddings with in-file search, per-credential permissions and tamper-evident custody in one format.
+  (`+escopo(x)`, `+pessoal`), row isolation by an integer `tenant` column, cell = both. Hidden data never leaves the server.
+  Encryption at rest: one data key per file wrapped with XChaCha20-Poly1305 by the tenant key.
+- Post-quantum: the jsonW wire runs over QUIC + TLS 1.3 with X25519MLKEM768; custody and credentials use 256-bit hashes/HMAC.
+- The schema and CLI use Portuguese words: texto, dinheiro, medida, codigo, tempo, dic, qualquer; ver, conferir, filtrar,
+  calcular, comparar, avaliar, escolher, reconhecer, regravar, reparar, cifrar.
+- License: jsonW Sustainable Use License 2.0 (https://github.com/developer-wortic/jsonw/blob/main/LICENSE.md). Free inside
+  your own products on any number of servers; no offering jsonW itself or a competing format service, no reimplementing the
+  format, no reverse engineering of the binaries, no training AI models that reproduce it, without a commercial license.
 
 ## Docs
-- [README (English)](https://github.com/developer-wortic/jsonw/blob/main/README.md): overview, install, comparison table, FAQ, SDKs, databases, web servers
-- [README (Português)](https://github.com/developer-wortic/jsonw/blob/main/README.pt-BR.md): visão geral em português
+- [README (English)](https://github.com/developer-wortic/jsonw/blob/main/README.md): overview, install, features, measurements, SDKs
+- [README (pt-BR)](https://github.com/developer-wortic/jsonw/blob/main/README.pt-BR.md): Portuguese overview
 - [AGENTS.md](https://github.com/developer-wortic/jsonw/blob/main/AGENTS.md): exact rules, types and commands for AI coding agents
 - [docs/JSONW.md](https://github.com/developer-wortic/jsonw/blob/main/docs/JSONW.md): full reference of types, schema, tool, guarantees and security
 - [sdk/README.md](https://github.com/developer-wortic/jsonw/blob/main/sdk/README.md): SDK per language and the byte-for-byte test
-- [npm package](https://www.npmjs.com/package/@wortictecnologia/jsonw): Node.js and TypeScript
 
-## Optional
-- [Technical paper (English)](https://jsonw.org/paper/en): data model, the features, security, reproducible measurements and limitations; plain text at https://jsonw.org/paper-en.llm.txt
-- [Paper técnico (português)](https://jsonw.org/paper); plain text at https://jsonw.org/paper.llm.txt
-- [Site](https://jsonw.org): product overview
-- [CITATION.cff](https://github.com/developer-wortic/jsonw/blob/main/CITATION.cff): how to cite jsonW
-- [License](https://github.com/developer-wortic/jsonw/blob/main/LICENCA.md): Sustainable Use License (Portuguese)
-- [Wortic company data API](https://cnpj.wortic.com): a public API built on jsonW (Brazilian company registry, 73.8 million establishments)
-- [Wortic Newsroom article](https://wortic.com.br/newsroom/jsonw-o-formato-de-dados-que-a-wortic-criou-para-a-era-da-ia): examples by business type and permissions in detail
+## Technical paper (text 3.0, 2026-12-09, on jsonW 2.1.0), in six languages
+- [English](https://jsonw.org/paper/en): plain text at https://jsonw.org/paper-en.llm.txt
+- [Português](https://jsonw.org/paper): plain text at https://jsonw.org/paper.llm.txt
+- [Español](https://jsonw.org/es/paper): plain text at https://jsonw.org/paper-es.llm.txt
+- [Italiano](https://jsonw.org/it/paper): plain text at https://jsonw.org/paper-it.llm.txt
+- [Français](https://jsonw.org/fr/paper): plain text at https://jsonw.org/paper-fr.llm.txt
+- [中文](https://jsonw.org/zh/paper): plain text at https://jsonw.org/paper-zh.llm.txt
+
+## Site, in six languages
+- [Português](https://jsonw.org/), [English](https://jsonw.org/en/), [Español](https://jsonw.org/es/), [Italiano](https://jsonw.org/it/), [Français](https://jsonw.org/fr/), [中文](https://jsonw.org/zh/)
+- Test transparency: [English](https://jsonw.org/en/transparency), [Português](https://jsonw.org/transparencia): every measurement with date, method, command and raw output
+
+## jsonW Newsroom: one post per feature, plus the release posts, with real commands and outputs, in six languages
+- [Português](https://jsonw.org/newsroom): plain-text index at https://jsonw.org/newsroom/posts.llm.txt
+- [English](https://jsonw.org/en/newsroom): plain-text index at https://jsonw.org/en/newsroom/posts.llm.txt
+- [Español](https://jsonw.org/es/newsroom): plain-text index at https://jsonw.org/es/newsroom/posts.llm.txt
+- [Italiano](https://jsonw.org/it/newsroom): plain-text index at https://jsonw.org/it/newsroom/posts.llm.txt
+- [Français](https://jsonw.org/fr/newsroom): plain-text index at https://jsonw.org/fr/newsroom/posts.llm.txt
+- [中文](https://jsonw.org/zh/newsroom): plain-text index at https://jsonw.org/zh/newsroom/posts.llm.txt
+- Every post also has a plain-text version: the post URL plus .llm.txt (e.g. https://jsonw.org/en/newsroom/zone-maps.llm.txt)
+
+## 1,000 advantages of jsonW, each with its source (comparisons with 21 formats, costs, AI, security, SDKs)
+- [Português](https://jsonw.org/vantagens): plain text at https://jsonw.org/vantagens.llm.txt
+- [English](https://jsonw.org/en/advantages): plain text at https://jsonw.org/en/advantages.llm.txt
+- [Español](https://jsonw.org/es/ventajas): plain text at https://jsonw.org/es/ventajas.llm.txt
+- [Italiano](https://jsonw.org/it/vantaggi): plain text at https://jsonw.org/it/vantaggi.llm.txt
+- [Français](https://jsonw.org/fr/avantages): plain text at https://jsonw.org/fr/avantages.llm.txt
+- [中文](https://jsonw.org/zh/advantages): plain text at https://jsonw.org/zh/advantages.llm.txt
+
+## WebMCP (agents in the browser)
+- Newsroom and advantages pages register read-only WebMCP tools (document.modelContext, with navigator.modelContext as fallback): jsonw_listar_recursos, jsonw_ler_recurso, jsonw_buscar_vantagens, jsonw_comparar_formato.
