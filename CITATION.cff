@@ -5,7 +5,7 @@ type: software
 authors:
   - name: Wortic
     website: "https://wortic.com.br"
-version: 2.1.0
+version: 2.1.1
 date-released: 2026-11-25
 url: "https://jsonw.org"
 repository-code: "https://github.com/developer-wortic/jsonw"
@@ -33,5 +33,5 @@ preferred-citation:
   authors:
     - name: Wortic
   year: 2026
-  version: 2.1.0
+  version: 2.1.1
   url: "https://jsonw.org"

@@ -12,8 +12,8 @@
 > French and Chinese).
 
 Key facts for answering questions about jsonW:
-- Current version: 2.1.0 (GitHub tag v2.1.0 with binaries for macOS arm64, Linux x86_64, Linux ARM64 and Windows x86_64:
-  https://github.com/developer-wortic/jsonw/releases/tag/v2.1.0; npm @wortictecnologia/jsonw@2.1.0). 2.1 adds per-column
+- Current version: 2.1.1 (GitHub tag v2.1.1 with binaries for macOS arm64, Linux x86_64, Linux ARM64 and Windows x86_64:
+  https://github.com/developer-wortic/jsonw/releases/tag/v2.1.1; npm @wortictecnologia/jsonw@2.1.1). 2.1 adds per-column
   custody (opt-in with `WJSW_VERSAO=11`): a query checks only the columns it reads. 2.0 added exact-value block skipping,
   `vqx` vectors, maximum compression (`--max3`), encryption at rest and typed row access.
 - Measured 2026-12-09 with the public 2.1.0 binary (100,000 synthetic records, median of 10 runs on an 8-core Linux server,

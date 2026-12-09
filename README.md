@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/@wortictecnologia/jsonw"><img alt="npm" src="https://img.shields.io/npm/v/@wortictecnologia/jsonw?style=flat-square&color=cb3837&label=npm"></a>
   <a href="https://jsonw.org"><img alt="site" src="https://img.shields.io/badge/site-jsonw.org-0049ff?style=flat-square"></a>
-  <img alt="version" src="https://img.shields.io/badge/version-2.1.0-1d1d1f?style=flat-square">
+  <img alt="version" src="https://img.shields.io/badge/version-2.1.1-1d1d1f?style=flat-square">
   <img alt="platforms" src="https://img.shields.io/badge/macOS%20%C2%B7%20Linux%20%C2%B7%20Windows-binaries-1d1d1f?style=flat-square">
   <img alt="SDKs" src="https://img.shields.io/badge/SDKs-14%20languages%20%2B%20WebAssembly-2ac2f3?style=flat-square">
   <img alt="TypeScript types" src="https://img.shields.io/badge/TypeScript-types%20included-3178c6?style=flat-square">
@@ -328,7 +328,7 @@ and network edge on jsonW.
   title   = {jsonW: a data format for the AI era},
   author  = {{Wortic}},
   year    = {2026},
-  version = {2.1.0},
+  version = {2.1.1},
   url     = {https://jsonw.org}
 }
 ```

@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/@wortictecnologia/jsonw"><img alt="npm" src="https://img.shields.io/npm/v/@wortictecnologia/jsonw?style=flat-square&color=cb3837&label=npm"></a>
   <a href="https://jsonw.org"><img alt="site" src="https://img.shields.io/badge/site-jsonw.org-0049ff?style=flat-square"></a>
-  <img alt="versão" src="https://img.shields.io/badge/vers%C3%A3o-2.1.0-1d1d1f?style=flat-square">
+  <img alt="versão" src="https://img.shields.io/badge/vers%C3%A3o-2.1.1-1d1d1f?style=flat-square">
   <img alt="plataformas" src="https://img.shields.io/badge/macOS%20%C2%B7%20Linux%20%C2%B7%20Windows-bin%C3%A1rios-1d1d1f?style=flat-square">
   <img alt="SDKs" src="https://img.shields.io/badge/SDKs-14%20linguagens%20%2B%20WebAssembly-2ac2f3?style=flat-square">
   <img alt="pós-quântica" src="https://img.shields.io/badge/transmiss%C3%A3o-p%C3%B3s--qu%C3%A2ntica-0049ff?style=flat-square">
@@ -324,7 +324,7 @@ A [Wortic](https://wortic.com.br), empresa brasileira de tecnologia. A Wortic ro
   title   = {jsonW: um formato de dados para a era da IA},
   author  = {{Wortic}},
   year    = {2026},
-  version = {2.1.0},
+  version = {2.1.1},
   url     = {https://jsonw.org}
 }
 ```
