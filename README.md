@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/@wortictecnologia/jsonw"><img alt="npm" src="https://img.shields.io/npm/v/@wortictecnologia/jsonw?style=flat-square&color=cb3837&label=npm"></a>
   <a href="https://jsonw.org"><img alt="site" src="https://img.shields.io/badge/site-jsonw.org-0049ff?style=flat-square"></a>
-  <img alt="version" src="https://img.shields.io/badge/version-2.1.1-1d1d1f?style=flat-square">
+  <img alt="version" src="https://img.shields.io/badge/version-2.2.0-1d1d1f?style=flat-square">
   <img alt="platforms" src="https://img.shields.io/badge/macOS%20%C2%B7%20Linux%20%C2%B7%20Windows-binaries-1d1d1f?style=flat-square">
   <img alt="SDKs" src="https://img.shields.io/badge/SDKs-14%20languages%20%2B%20WebAssembly-2ac2f3?style=flat-square">
   <img alt="TypeScript types" src="https://img.shields.io/badge/TypeScript-types%20included-3178c6?style=flat-square">
@@ -119,7 +119,7 @@ URLs · dictionary text (`dic`) · vectors (`vf32`, `vf16`, `bits`, `vq8`, `vq4`
 (`tensor<bf16>[768,768]`) · media · lists, objects, maps and open JSON (`qualquer`). Readers accept both `1,234.56` and
 `1.234,56`, independent of process locale.
 
-## The 20 features
+## The 22 features
 
 | # | Feature | In one line |
 |---|---|---|
@@ -143,6 +143,8 @@ URLs · dictionary text (`dic`) · vectors (`vf32`, `vf16`, `bits`, `vq8`, `vq4`
 | 18 | **Video into scenes** | scene cuts, the signals of each stretch and a frame mosaic |
 | 19 | **Per-block and per-tenant columns** | another customer's block is never opened |
 | 20 | **Post-quantum transport** | the jsonW wire over QUIC and TLS 1.3 with the `X25519MLKEM768` key exchange |
+| 21 | **Self-repairing blocks** | optional Reed-Solomon parity per stripe of blocks: up to 2 damaged blocks in every 10 come back byte for byte (`wjsw proteger`, `wjsw consertar`); old readers just ignore it |
+| 22 | **Sync by difference** | two copies become identical sending only what changed (`wjsw sincronizar`, over a pipe or ssh): 37 to 83 times fewer bytes than rsync in our measurement |
 
 Features 16 to 18 measure **how** someone spoke, wrote or appeared; they decide nothing (your model interprets). They come
 out through the SDKs, always as one row of jsonW-text in the declared schema.
@@ -328,7 +330,7 @@ and network edge on jsonW.
   title   = {jsonW: a data format for the AI era},
   author  = {{Wortic}},
   year    = {2026},
-  version = {2.1.1},
+  version = {2.2.0},
   url     = {https://jsonw.org}
 }
 ```

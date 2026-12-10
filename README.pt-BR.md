@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/@wortictecnologia/jsonw"><img alt="npm" src="https://img.shields.io/npm/v/@wortictecnologia/jsonw?style=flat-square&color=cb3837&label=npm"></a>
   <a href="https://jsonw.org"><img alt="site" src="https://img.shields.io/badge/site-jsonw.org-0049ff?style=flat-square"></a>
-  <img alt="versão" src="https://img.shields.io/badge/vers%C3%A3o-2.1.1-1d1d1f?style=flat-square">
+  <img alt="versão" src="https://img.shields.io/badge/vers%C3%A3o-2.2.0-1d1d1f?style=flat-square">
   <img alt="plataformas" src="https://img.shields.io/badge/macOS%20%C2%B7%20Linux%20%C2%B7%20Windows-bin%C3%A1rios-1d1d1f?style=flat-square">
   <img alt="SDKs" src="https://img.shields.io/badge/SDKs-14%20linguagens%20%2B%20WebAssembly-2ac2f3?style=flat-square">
   <img alt="pós-quântica" src="https://img.shields.io/badge/transmiss%C3%A3o-p%C3%B3s--qu%C3%A2ntica-0049ff?style=flat-square">
@@ -32,7 +32,7 @@
 **O jsonW é um formato de dados para a era da IA: um arquivo que é ao mesmo tempo texto compatível com JSON, armazenamento
 em colunas como o Parquet, índice de vetores para a busca por significado e camada de permissão.** O mesmo dado tem três
 formas sem perda (linha, coluna e texto), tipos de negócio de verdade (dinheiro com moeda, decimal exato, medida com
-unidade, código exato, documento com dígito verificador, vetores) e **20 recursos dentro do arquivo**, da busca top-k por
+unidade, código exato, documento com dígito verificador, vetores) e **22 recursos dentro do arquivo**, da busca top-k por
 cosseno à permissão por linha de cada cliente, da custódia por coluna à transmissão pós-quântica. SDKs em 14 linguagens e
 WebAssembly, tipos de TypeScript incluídos, feito pela [Wortic](https://wortic.com.br).
 
@@ -118,7 +118,7 @@ microssegundos UTC · url validada · texto repetido (`dic`) · vetores (`vf32`,
 tensores (`tensor<bf16>[768,768]`) · mídia · lista, objeto, mapa e JSON aberto (`qualquer`). Quem lê aceita `1.234,56` e
 `1,234.56`, sem depender da configuração regional.
 
-## Os 20 recursos
+## Os 22 recursos
 
 | # | Recurso | Em uma linha |
 |---|---|---|
@@ -142,6 +142,8 @@ tensores (`tensor<bf16>[768,768]`) · mídia · lista, objeto, mapa e JSON abert
 | 18 | **Vídeo em cenas** | cortes de cena, os sinais de cada trecho e um mosaico dos quadros |
 | 19 | **Coluna por bloco e por tenant** | o bloco de outro cliente nem abre |
 | 20 | **Transmissão pós-quântica** | o fio do jsonW sobre QUIC e TLS 1.3 com troca de chaves `X25519MLKEM768` |
+| 21 | **Blocos que se consertam** | paridade Reed-Solomon opcional por faixa de blocos: até 2 blocos estragados em cada 10 voltam byte a byte (`wjsw proteger`, `wjsw consertar`); leitor antigo simplesmente ignora |
+| 22 | **Sincronização pela diferença** | duas cópias ficam iguais mandando só o que mudou (`wjsw sincronizar`, por pipe ou ssh): de 37 a 83 vezes menos bytes que o rsync na nossa medida |
 
 Os recursos 16 a 18 medem **como** alguém falou, escreveu ou apareceu; eles não decidem nada (quem interpreta é o seu
 modelo). Saem pelos SDKs, sempre como uma linha de jsonW-texto no esquema declarado.
@@ -324,7 +326,7 @@ A [Wortic](https://wortic.com.br), empresa brasileira de tecnologia. A Wortic ro
   title   = {jsonW: um formato de dados para a era da IA},
   author  = {{Wortic}},
   year    = {2026},
-  version = {2.1.1},
+  version = {2.2.0},
   url     = {https://jsonw.org}
 }
 ```

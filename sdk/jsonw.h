@@ -10,7 +10,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define JSONW_VERSAO "2.1.1"
+#define JSONW_VERSAO "2.2.0"
 #ifndef JSONW_API
 #  if defined(_WIN32)
 #    define JSONW_API __declspec(dllexport)
@@ -113,6 +113,16 @@ JSONW_API int jsonw_gravar_valores(void *w, const JsonwValor *v, int n, char *er
 JSONW_API int jsonw_cifrar(void *w, char *erro, size_t nerro);
    /* Grava cifrado em repouso; antes da 1a linha. A chave do tenant vem do cofre de quem roda
     * (credencial wjsw-chave ou WJSW_CHAVE_ARQ) e nunca passa pela ABI; jsonw_abrir le com a mesma chave */
+
+/* blocos que se consertam (2.2.0): paridade Reed-Solomon por faixa de blocos. nivel "1" = 20+1, "2" = 10+2, "3" = 6+3,
+ * "k+m", ou "0" para tirar. Leitor antigo ignora a paridade; jsonw_abrir conserta na memoria sozinho. */
+JSONW_API int jsonw_proteger(const char *de, const char *para, const char *nivel, char *erro, size_t nerro);   /* de == para: troca atomica */
+JSONW_API int jsonw_consertar(const char *caminho, int64_t *pecas, char *erro, size_t nerro);   /* grava o conserto; pecas = blocos repostos; -1 = sem conserto, nada gravado */
+/* sincronizar mandando so a diferenca (2.2.0; fora do wasm): quem tem o arquivo certo serve por um par de descritores
+ * (stdin/stdout de um processo filho, ssh...); quem quer ficar igual puxa. O local so e trocado depois de conferido. */
+JSONW_API int jsonw_sinc_servir(const char *arquivo, int fd_ler, int fd_gravar);
+JSONW_API int jsonw_sinc_puxar(const char *local, int fd_ler, int fd_gravar, int64_t *recebidos, char *erro, size_t nerro);
+JSONW_API int jsonw_sinc_arquivos(const char *local, const char *remoto, int64_t *trocados, char *erro, size_t nerro);
 #ifdef __cplusplus
 }
 #endif
