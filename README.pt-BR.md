@@ -215,8 +215,9 @@ sequenceDiagram
 - **Linha:** com uma coluna inteira `tenant` ou `tenant_id`, só as linhas do tenant da credencial aparecem; o bloco de outro
   cliente nem abre.
 - **Célula:** os dois juntos. O dado escondido nunca sai do servidor.
-- **Cifra em repouso:** `wjsw cifrar arq.jsw --chave chave.hex` grava uma chave de dados aleatória por arquivo, protegida
-  pela chave do tenant com XChaCha20-Poly1305. Sem a chave, nem a custódia abre.
+- **Cifra em repouso:** o escritor chama `jsonw_cifrar` antes da primeira linha e grava uma chave de dados aleatória por
+  arquivo, protegida pela chave do tenant com XChaCha20-Poly1305 (a chave vem de `WJSW_CHAVE_ARQ` ou da credencial `wjsw-chave`
+  e nunca passa pela ABI). Sem a chave, nem a custódia abre.
 
 ## SDKs
 

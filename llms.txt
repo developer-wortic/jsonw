@@ -4,10 +4,10 @@
 > vector index for semantic search and a permission layer. The same data has three lossless forms: row (binary, real time),
 > column (the .jsw file, read straight from disk) and text (jsonW-text; every valid JSON is valid jsonW-text). It has
 > business types (money with currency, unit-aware measures, exact decimals and codes, documents with check digits), vectors
-> and tensors for AI, and 20 built-in features: term and semantic search, multilinear grid, scoring requests, top-k, zones,
+> and tensors for AI, and 22 built-in features: term and semantic search, multilinear grid, scoring requests, top-k, zones,
 > dictionary, key index, lexicon, live writing, edit/delete with history, permission views, per-block or per-column custody,
 > partial remote read, similar spelling and sound in pt/en/es/zh, audio, text and video signals, per-block and per-tenant
-> columns, and post-quantum transport. Created and maintained by Wortic (wortic.com.br); proprietary and free to use inside
+> columns, post-quantum transport, self-repairing blocks (Reed-Solomon parity) and sync by difference. Created and maintained by Wortic (wortic.com.br); proprietary and free to use inside
 > products under the jsonW Sustainable Use License 2.0. Site: https://jsonw.org (Portuguese, English, Spanish, Italian,
 > French and Chinese).
 

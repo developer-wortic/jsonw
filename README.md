@@ -33,8 +33,8 @@
 **jsonW is a data format for the AI era: one file that is at once JSON-compatible text, a columnar store like Parquet, a
 vector index for semantic search and a permission layer.** The same data has three lossless forms (row, column, text), real
 business types (money with currency, exact decimals, units of measure, exact codes, documents with check digits, embeddings)
-and **20 built-in features**, from top-k cosine search to row-level multi-tenant permissions, per-column custody and
-post-quantum transport. SDKs in 14 languages plus WebAssembly, TypeScript types included, made by
+and **22 built-in features**, from top-k cosine search to row-level multi-tenant permissions, per-column custody,
+self-repairing blocks, sync by difference and post-quantum transport. SDKs in 14 languages plus WebAssembly, TypeScript types included, made by
 [Wortic](https://wortic.com.br).
 
 Today the same record travels as **JSON**, is stored as **CSV or Parquet**, is copied into a **vector database** for semantic
@@ -216,8 +216,9 @@ sequenceDiagram
 - **Row:** with an integer `tenant` or `tenant_id` column, only the credential's tenant rows are visible; other tenants'
   blocks are never opened.
 - **Cell:** both together. Hidden data never leaves the server.
-- **Encryption at rest:** `wjsw cifrar file.jsw --chave key.hex` writes one random data key per file, wrapped with
-  XChaCha20-Poly1305 by the tenant key. Without the key, not even custody opens.
+- **Encryption at rest:** the writer calls `jsonw_cifrar` before the first row and stores one random data key per file,
+  wrapped with XChaCha20-Poly1305 by the tenant key (the key comes from `WJSW_CHAVE_ARQ` or the `wjsw-chave` credential and
+  never crosses the ABI). Without the key, not even custody opens.
 
 ## SDKs
 
