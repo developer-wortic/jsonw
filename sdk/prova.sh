@@ -3,7 +3,7 @@
 set -u
 cd "$(dirname "$0")"
 . "$(dirname "$0")/ambiente-linguagens.sh"   # as versões mais novas do Homebrew na frente do PATH
-PLAT=$(uname -sm | sed "s/Darwin arm64/macos-arm64/; s/Linux x86_64/linux-x86_64/; s/MINGW64_NT-[0-9.]* x86_64/windows-x86_64/; s/MSYS_NT-[0-9.]* x86_64/windows-x86_64/; s/ /-/g"); WJSW=../bin/$PLAT/wjsw; [ -x $WJSW ] || WJSW=$WJSW.exe; if [ -x $WJSW ]; then for f in ../bin/$PLAT/libjsonw.*; do cp -f "$f" .; done; cp -f ../bin/$PLAT/jsonw.node node/ 2>/dev/null || true; else WJSW=$(command -v wjsw) || { echo "sem wjsw: nem ../bin/$PLAT nem no PATH"; exit 1; }; [ -f libjsonw.dylib ] || [ -f libjsonw.so ] || { echo "sem libjsonw na pasta sdk"; exit 1; }; fi
+PLAT=$(uname -sm | sed "s/Darwin arm64/macos-arm64/; s/Linux x86_64/linux-x86_64/; s/MINGW64_NT-[0-9.]* x86_64/windows-x86_64/; s/MSYS_NT-[0-9.]* x86_64/windows-x86_64/; s/ /-/g"); [ -d ../bin/$PLAT ] || ../baixar-binarios.sh $PLAT 2>/dev/null || true; WJSW=../bin/$PLAT/wjsw; [ -x $WJSW ] || WJSW=$WJSW.exe; if [ -x $WJSW ]; then for f in ../bin/$PLAT/libjsonw.*; do cp -f "$f" .; done; cp -f ../bin/$PLAT/jsonw.node node/ 2>/dev/null || true; else WJSW=$(command -v wjsw) || { echo "sem wjsw: nem ../bin/$PLAT nem no PATH"; exit 1; }; [ -f libjsonw.dylib ] || [ -f libjsonw.so ] || { echo "sem libjsonw na pasta sdk"; exit 1; }; fi
 T=$(mktemp -d /tmp/jsonw-sdk.XXXXXX); falhas=0; ok=0; pulados=""
 export JSONW_LIB="$PWD/$(ls libjsonw.dylib libjsonw.so 2>/dev/null | head -1)"   # o Dart compilado acha a biblioteca por aqui
 PYS=""   # o Python mínimo (3.10) e o mais novo instalado; abaixo de 3.10 fica de fora como pulado

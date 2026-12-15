@@ -8,3 +8,6 @@ sdk/rust/Cargo.lock
 __pycache__/
 *.pyc
 sdk/dart/.dart_tool/
+
+# binários: vêm da versão publicada (./baixar-binarios.sh), com SHA256 e atestado conferidos
+/bin/

@@ -1,0 +1,41 @@
+# Assina cada versão publicada com atestado de procedência (Sigstore, guardado pelo GitHub): prova pública de que os
+# pacotes e cada binário dentro deles saíram deste repositório. Quem baixa confere com:
+#   gh attestation verify <arquivo> -R developer-wortic/jsonw
+# Roda sozinho quando uma versão é publicada; pelo botão "Run workflow" atesta uma versão já existente.
+name: Atestar versão
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag da versão (ex.: v2.2.0)"
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  atestar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar os pacotes da versão
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          mkdir -p pacotes && cd pacotes
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY"
+          sha256sum -c SHA256SUMS.txt
+          mkdir -p binarios && for a in jsonw-*.tar.gz; do tar xzf "$a" -C binarios; done
+          find binarios -type f | sort
+
+      - name: Atestar os pacotes e cada binário
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            pacotes/jsonw-*.tar.gz
+            pacotes/binarios/*/*

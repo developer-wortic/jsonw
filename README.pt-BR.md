@@ -80,6 +80,7 @@ Telas em React, Vue, Svelte e Solid leem o jsonW pela rota do seu servidor, e a 
 
 ```bash
 git clone https://github.com/developer-wortic/jsonw && cd jsonw
+./baixar-binarios.sh        # baixa os binários da versão publicada e confere SHA256 e atestado
 P=bin/macos-arm64            # ou bin/linux-x86_64, bin/linux-arm64, bin/windows-x86_64 (wjsw.exe)
 
 printf '%s\n' '{"id":1,"produto":"Café especial","preco":"12,50 BRL","peso":"250 g","sku":"CAF-0250"}' \
@@ -333,6 +334,19 @@ A [Wortic](https://wortic.com.br), empresa brasileira de tecnologia. A Wortic ro
 
 Paper técnico: [jsonw.org/paper](https://jsonw.org/paper) (texto 3.0, 09/12/2026). Metadados para máquinas:
 [`CITATION.cff`](CITATION.cff).
+
+## Binários e segurança
+
+O núcleo do jsonW é fechado (veja a licença), por isso ele é distribuído como binário. Os binários não ficam no código
+deste repositório: saem só nas versões publicadas, com o `SHA256SUMS.txt` e um atestado de procedência (Sigstore) de
+que cada pacote e cada binário saíram deste repositório. O `./baixar-binarios.sh` confere os dois antes de instalar.
+Para conferir à mão:
+
+```bash
+sha256sum -c SHA256SUMS.txt
+gh attestation verify jsonw-<versão>-<plataforma>.tar.gz -R developer-wortic/jsonw
+gh attestation verify bin/linux-x86_64/wjsw -R developer-wortic/jsonw
+```
 
 ## Licença
 

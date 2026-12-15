@@ -6,6 +6,7 @@ set -u
 cd "$(dirname "$0")"
 . ./ambiente-linguagens.sh
 PLAT=$(uname -sm | sed "s/Darwin arm64/macos-arm64/; s/Linux x86_64/linux-x86_64/; s/Linux aarch64/linux-arm64/; s/ /-/g"); WJSW=../bin/$PLAT/wjsw
+[ -d ../bin/$PLAT ] || ../baixar-binarios.sh $PLAT
 for f in ../bin/$PLAT/libjsonw.*; do cp -f "$f" .; done
 T=$(mktemp -d /tmp/jsonw-ex.XXXXXX); ok=0; falhas=0; pulados=""
 printf '%s\n' '{id:1,nome:"Ação"}' '{id:2,nome:""}' '{id:3,nome:"emoji 👍"}' '{id:4,nome:"Ação"}' > $T/e.jsw.txt

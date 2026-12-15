@@ -80,6 +80,7 @@ React, Vue, Svelte and Solid front ends read jsonW through your server route, so
 
 ```bash
 git clone https://github.com/developer-wortic/jsonw && cd jsonw
+./baixar-binarios.sh        # downloads the released binaries and checks SHA256 and attestation
 P=bin/macos-arm64            # or bin/linux-x86_64, bin/linux-arm64, bin/windows-x86_64 (wjsw.exe)
 
 printf '%s\n' '{"id":1,"product":"Coffee","price":"12.50 USD","weight":"250 g","sku":"CAF-0250"}' \
@@ -337,6 +338,19 @@ and network edge on jsonW.
 
 Technical paper: [jsonw.org/paper/en](https://jsonw.org/paper/en) (text 3.0, 2026-12-09). Machine-readable metadata:
 [`CITATION.cff`](CITATION.cff).
+
+## Binaries and security
+
+The jsonW core is closed source (see the license), so it ships as binaries. Binaries are not kept in this repository's
+source tree: they ship only in published releases, with `SHA256SUMS.txt` and a provenance attestation (Sigstore) that
+each package and each binary came from this repository. `./baixar-binarios.sh` checks both before installing. To check by
+hand:
+
+```bash
+sha256sum -c SHA256SUMS.txt
+gh attestation verify jsonw-<version>-<platform>.tar.gz -R developer-wortic/jsonw
+gh attestation verify bin/linux-x86_64/wjsw -R developer-wortic/jsonw
+```
 
 ## License
 
